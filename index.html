@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<link rel="stylesheet" href="/style.css">
+<body>
+<header><div><strong id="brand"></strong><select aria-label="Tema" id="theme"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div></header>
+<main>
+<h1>Quanto cobrar por uma viagem particular?</h1>
+<p>Some o combustível, o desgaste do carro e o valor do seu tempo.</p>
+<div class="actions">
+<button id="help" aria-expanded="false" aria-controls="steps"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1"/></svg>Como funciona</button>
+<button id="example" aria-live="polite"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h3"/></svg><span>Preencher com exemplo</span></button>
+</div>
+<ol id="steps" hidden>
+<li><b>Veículo.</b> Use o preço do posto e o consumo real do carro em km/L.</li>
+<li><b>Trajeto.</b> Separe a busca, a ida e os extras. Inclua a volta mesmo se voltar sem passageiro.</li>
+<li><b>Tempo e despesas.</b> Some a direção de todos os trechos. Informe a espera separadamente e inclua os gastos da viagem.</li>
+<li><b>Cotação.</b> O mínimo cobre os custos informados. O sugerido inclui também seu tempo. Escolha o valor e confira a mensagem antes de copiar.</li>
+</ol>
+<p class="guide">Informe preço por litro, consumo e km de ida. Para incluir seu tempo, preencha a duração. A hora começa em <a href="#rate">R$ 25 e pode ser ajustada</a>.</p>
+<div class="sheet">
+<form novalidate autocomplete="off"></form>
+<a id="preview" href="#quote" hidden><div><span></span><b></b></div><strong>Ver detalhes<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></strong></a>
+<aside id="quote" tabindex="0" aria-label="Sua cotação">
+<div class="ticket">
+<h2>Sua cotação</h2>
+<span>Preço sugerido</span>
+<div id="total" aria-live="polite"></div>
+<div id="balance" aria-live="polite"></div>
+<button id="automatic" hidden>Voltar ao cálculo automático</button>
+<details><summary>Memória de cálculo</summary>
+<div id="prices"></div>
+<div id="items"></div>
+</details>
+</div>
+<div class="proposal">
+<label for="choice">Base do orçamento</label>
+<select id="choice"></select>
+<details id="adjust"><summary>Ajustar preço</summary>
+<label id="roundLabel"><input type="checkbox" id="round" checked> Arredondar em múltiplos de R$ 5</label>
+<div id="deal" hidden>
+<label for="offer">Quer cobrar mais ou menos?</label>
+<p id="offerHint">Digite o total em reais ou ajuste de R$ 5 em R$ 5.</p>
+<div class="rate">
+<button type="button" aria-label="Reduzir preço em cinco reais">− 5</button>
+<input id="offer" inputmode="decimal" autocomplete="off" aria-describedby="offerHint balance">
+<button type="button" aria-label="Aumentar preço em cinco reais">+ 5</button>
+</div>
+</div>
+</details>
+<details><summary>Como negociar o preço?</summary>
+<p>Comece arredondando para cima para manter a remuneração planejada. Se o cliente hesitar, experimente baixar R$ 5 e confira quanto sobra por hora antes de fechar.</p>
+<p>Desmarque o arredondamento para enviar o valor exato. A sobra depende dos custos informados. Inclua desgaste, volta e espera antes de decidir.</p></details>
+<label class="message">Mensagem para o passageiro
+<textarea readonly hidden></textarea></label>
+<button id="copy">Copiar mensagem para o passageiro</button>
+<div role="status"></div>
+</div>
+</aside></div>
+<footer><span></span><button id="support" aria-haspopup="dialog">Apoie o projeto</button></footer>
+<dialog aria-labelledby="supportTitle" aria-describedby="supportIntro">
+  <button id="closePix" aria-label="Fechar e voltar à calculadora" autofocus></button>
+  <div class="support-heading"><span aria-hidden="true"></span><h2 id="supportTitle">Apoie o projeto</h2></div>
+  <p id="supportIntro">Sua contribuição ajuda a manter a calculadora gratuita para outros motoristas. O apoio é opcional e você escolhe o valor no banco.</p>
+  <div class="pix-methods">
+    <div>
+      <label for="pix">Chave Pix aleatória</label>
+      <textarea readonly id="pix" rows="2" spellcheck="false">6a5fa4ae-be48-410d-9440-849c2dbd53e0</textarea>
+      <button id="copyPix">Copiar chave Pix</button>
+      <div role="status"></div>
+      <p>Na área Pix do seu banco, cole a chave e informe o valor que deseja enviar.</p>
+    </div>
+    <details id="scan">
+      <summary>Usar QR Code</summary>
+      <div class="qr"><img src="/pix.png" alt="QR Code Pix para apoiar o projeto"></div>
+      <p>Escaneie pelo app do banco</p>
+    </details>
+  </div>
+  <div class="recipient">
+    <b>Confira antes de confirmar o Pix</b>
+    <span>53.869.641 TAINAN ALISON BORGES REZENDE</span>
+    <span>Nu Pagamentos – IP</span>
+  </div>
+</dialog>
+</main>
+<script type="module" src="/main.ts"></script>
+</body></html>
